@@ -1,102 +1,127 @@
 import { motion } from 'framer-motion';
+import { metrics, workedWith } from '../data/profile';
 import './Hero.css';
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function Hero() {
   return (
-    <section className="hero" id="hero">
-      {/* Mesh gradient background */}
-      <div className="hero-mesh" />
-      <div className="hero-grid-lines" />
+    <section className="hero" id="top">
+      <div className="hero-glow" aria-hidden />
+      <div className="hero-grid" aria-hidden />
 
-      <div className="hero-inner">
-        {/* Left: bold type + CTA */}
-        <div className="hero-text">
-          <motion.h1
-            className="hero-name"
-            initial={{ opacity: 0, y: 40 }}
+      <div className="container hero-inner">
+        <div className="hero-copy">
+          <motion.div
+            className="hero-status"
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease }}
           >
-            Raphael
+            <span className="hero-status-dot" />
+            Building agentic AI · Lisbon
+          </motion.div>
+
+          <motion.h1
+            className="hero-title"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.1, ease }}
+          >
+            I turn AI into products
             <br />
-            <span className="hero-name-accent">Marques</span>
+            <span className="serif accent">people actually use.</span>
           </motion.h1>
 
           <motion.p
-            className="hero-title"
+            className="hero-lede"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.5 }}
+            transition={{ duration: 0.8, delay: 0.25, ease }}
           >
-            Senior Frontend Engineer &amp; Application Architect
-            <br />
-            <span className="hero-title-highlight">Bridging Business &amp; Technology</span>
+            I’m <strong>Raphael Marques</strong>, engineer and application architect at Mercedes-Benz.io, where I
+            designed and led the <strong>Generative AI chat</strong> now running across the whole website. For 7+ years I’ve
+            worked between customers, business and code. Now I’m going all-in on{' '}
+            <strong>AI engineering and forward-deployed work.</strong>
           </motion.p>
 
           <motion.div
             className="hero-actions"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.4 }}
+            transition={{ duration: 0.8, delay: 0.4, ease }}
           >
-            <motion.a
-              href="#contact"
-              className="hero-cta"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <span>Let's talk</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </motion.a>
-            <motion.a
-              href="#experience"
-              className="hero-cta-secondary"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              View experience
-            </motion.a>
+            <a href="#agent" className="btn btn-primary">
+              Interrogate my CV
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <a href="#work" className="btn btn-ghost">
+              See the work
+            </a>
           </motion.div>
         </div>
 
-        {/* Right: profile image with creative frame */}
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, x: 40, rotate: 3 }}
-          animate={{ opacity: 1, x: 0, rotate: 0 }}
-          transition={{ delay: 0.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 30, rotate: 2 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 1, delay: 0.2, ease }}
         >
-          <div className="hero-image-frame">
-            <div className="hero-image-ring" />
-            <img
-              src="/profile-400.webp"
-              alt="Raphael Marques — Senior Frontend Engineer"
-              className="hero-image"
-              width={280}
-              height={280}
-              loading="eager"
-            />
+          <div className="hero-photo">
+            <img src="/profile-400.webp" alt="Portrait of Raphael Marques" width={320} height={320} loading="eager" />
           </div>
-          <motion.div
-            className="hero-floating-card"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.5 }}
+
+          <motion.pre
+            className="hero-code"
+            aria-label="Code card describing Raphael"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.7, ease }}
           >
-            <span className="hero-floating-card-icon">⚡</span>
-            <span>6+ years shipping products</span>
-          </motion.div>
+            <span className="tok-kw">const</span> raphael <span className="tok-p">=</span> {'{'}
+            {'\n'}  role<span className="tok-p">:</span> <span className="tok-str">"AI Engineer"</span>
+            <span className="tok-p">,</span>
+            {'\n'}  mode<span className="tok-p">:</span> <span className="tok-str">"forward-deployed"</span>
+            <span className="tok-p">,</span>
+            {'\n'}  shipped<span className="tok-p">:</span> <span className="tok-str">"GenAI chat @ MB.io"</span>
+            <span className="tok-p">,</span>
+            {'\n'}  ships<span className="tok-p">:</span> <span className="tok-kw">true</span>
+            <span className="tok-p">,</span>
+            {'\n'}
+            {'}'}
+            <span className="hero-caret" />
+          </motion.pre>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
-        className="hero-scroll"
+        className="container hero-metrics"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        transition={{ duration: 1, delay: 0.6 }}
       >
-        <div className="hero-scroll-line" />
+        {metrics.map((m) => (
+          <div key={m.label} className="hero-metric">
+            <span className="hero-metric-value">{m.value}</span>
+            <span className="hero-metric-label">{m.label}</span>
+          </div>
+        ))}
+      </motion.div>
+
+      <motion.div
+        className="container hero-logos"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.8 }}
+      >
+        <span className="hero-logos-label">Shipped for</span>
+        <ul>
+          {workedWith.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
       </motion.div>
     </section>
   );

@@ -2,16 +2,27 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Raphael Marques",
-  "jobTitle": "Senior Frontend Engineer & Application Architect",
+  "jobTitle": "AI Engineer & Application Architect",
   "worksFor": {
     "@type": "Organization",
     "name": "Mercedes-Benz.io"
   },
   "url": "https://raphaelmarques.dev",
   "sameAs": [
-    "https://www.linkedin.com/in/raphaelmarques77/"
+    "https://www.linkedin.com/in/raphaelmarques77/",
+    "https://medium.com/@raphaelmarques77"
   ],
-  "knowsAbout": ["Frontend Development", "Application Architecture", "React", "Vue.js", "TypeScript", "System Design"],
+  "knowsAbout": [
+    "AI Engineering",
+    "Generative AI",
+    "LLM Applications",
+    "Retrieval-Augmented Generation",
+    "Application Architecture",
+    "System Design",
+    "TypeScript",
+    "Vue.js",
+    "React"
+  ],
   "alumniOf": [
     {
       "@type": "EducationalOrganization",
