@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('theme') as Theme | null;
-    if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    // index.html sets this before first paint to avoid a theme flash.
+    const fromDom = document.documentElement.getAttribute('data-theme');
+    if (fromDom === 'light' || fromDom === 'dark') return fromDom;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   });
 
   useEffect(() => {
@@ -14,7 +15,7 @@ export function useTheme() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  const toggle = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  const toggle = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return { theme, toggle };
 }
