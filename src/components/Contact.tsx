@@ -20,8 +20,7 @@ export default function Contact() {
             that has to <span className="serif accent">work for real users?</span>
           </h2>
           <p className="contact-lede">
-            I’m interested in AI Engineering and Forward Deployed Engineering conversations: teams putting LLMs and
-            agents in front of customers and needing someone who can own the problem end to end.
+            I’m always up for a conversation about putting LLMs and agents in front of real customers: what works, what breaks, and how to own the last mile. Reach out to swap notes, collaborate, or invite me to speak.
           </p>
           <div className="contact-actions">
             <a className="btn btn-primary" href={`mailto:${profile.email}`}>

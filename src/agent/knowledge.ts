@@ -11,10 +11,10 @@ export const knowledge: KbDoc[] = [
   },
   {
     id: 'why-ai',
-    title: 'Why AI engineering and forward-deployed roles',
-    text: 'why ai engineer forward deployed next move pivot change direction future looking goal motivation',
+    title: 'Why he focuses on AI engineering',
+    text: 'why ai engineer forward deployed focus direction future goal motivation passion interest',
     answer:
-      'Raphael’s career has always sat where business problems meet code. Shipping a GenAI chat to millions of potential customers showed him that the hard part of AI isn’t the model. It’s fitting it into a real product, with real users and real constraints. That’s exactly the AI Engineer / Forward Deployed Engineer job, so that’s where he’s heading.',
+      'Raphael’s career has always sat where business problems meet code. Shipping a GenAI chat to millions of potential customers showed him that the hard part of AI isn’t the model. It’s fitting it into a real product, with real users and real constraints. That last mile, close to the people who use the product, is where he does his best work, and it’s where he keeps pushing his craft.',
   },
   {
     id: 'forward',
@@ -90,7 +90,7 @@ export const knowledge: KbDoc[] = [
     id: 'contact',
     title: 'How to contact Raphael',
     text: 'contact hire email reach talk available opportunity role job interview linkedin',
-    answer: `The fastest way is email (${profile.email}) or LinkedIn. He’s especially interested in conversations about AI Engineering and Forward Deployed Engineering roles.`,
+    answer: `The fastest way is email (${profile.email}) or LinkedIn. He’s always happy to talk about putting LLMs and agents in front of real users.`,
   },
   {
     id: 'writing',
@@ -110,7 +110,7 @@ export const knowledge: KbDoc[] = [
 
 export const suggestions = [
   'What AI has he shipped?',
-  'Why AI engineering / FDE?',
+  'Why does he focus on AI?',
   'Has he worked directly with clients?',
   'What’s his stack?',
   'How does this agent work?',

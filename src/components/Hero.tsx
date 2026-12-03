@@ -41,8 +41,8 @@ export default function Hero() {
           >
             I’m <strong>Raphael Marques</strong>, engineer and application architect at Mercedes-Benz.io, where I
             designed and led the <strong>Generative AI chat</strong> now running across the whole website. For 7+ years I’ve
-            worked between customers, business and code. Now I’m going all-in on{' '}
-            <strong>AI engineering and forward-deployed work.</strong>
+            worked between customers, business and code. Today my focus is{' '}
+            <strong>AI engineering: taking LLMs and agents from demo to production.</strong>
           </motion.p>
 
           <motion.div
