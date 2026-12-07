@@ -4,6 +4,8 @@ export type Theme = 'light' | 'dark';
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
+    // Prerendering runs without a DOM; the client re-renders from scratch anyway.
+    if (typeof document === 'undefined') return 'dark';
     // index.html sets this before first paint to avoid a theme flash.
     const fromDom = document.documentElement.getAttribute('data-theme');
     if (fromDom === 'light' || fromDom === 'dark') return fromDom;
