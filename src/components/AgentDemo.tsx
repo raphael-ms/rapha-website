@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import { Bm25Index, tokenize, type Hit } from '../agent/retrieval';
 import { knowledge, suggestions } from '../agent/knowledge';
 import Reveal from './Reveal';
+import { track } from '../lib/analytics';
 import './AgentDemo.css';
 
 type Msg = { id: number; role: 'user' | 'agent'; text: string; sources?: string[]; streaming?: boolean };
@@ -48,7 +49,7 @@ export default function AgentDemo() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
-  async function ask(question: string) {
+  async function ask(question: string, source: 'suggestion' | 'typed') {
     const q = question.trim();
     if (!q || busy) return;
     setBusy(true);
@@ -73,6 +74,8 @@ export default function AgentDemo() {
     const answer = grounded ? top.doc.answer : FALLBACK;
     const sources = grounded ? hits.filter((h) => h.score >= MIN_SCORE && h.score >= top.score * 0.6).slice(0, 2).map((h) => h.doc.title) : [];
     setSteps((s) => [...s, { kind: 'respond', grounded, sources: sources.length }]);
+    // Only metadata: the question text itself never leaves the browser.
+    track('agent_question', { source, grounded, top_doc: grounded ? top.doc.id : 'none' });
 
     const id = nextId++;
     setMessages((m) => [...m, { id, role: 'agent', text: '', streaming: true }]);
@@ -97,7 +100,7 @@ export default function AgentDemo() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void ask(input);
+    void ask(input, 'typed');
   };
 
   return (
@@ -110,8 +113,8 @@ export default function AgentDemo() {
           </h2>
           <p className="section-lede">
             A small retrieval agent I built for this site. It runs entirely in your browser: BM25 search over a
-            hand-written knowledge base, grounded answers with sources, and a visible reasoning trace. No API calls and
-            no tracking, just the mechanics behind the RAG systems I build.
+            hand-written knowledge base, grounded answers with sources, and a visible reasoning trace. No API calls, and
+            your questions never leave the page. Just the mechanics behind the RAG systems I build.
           </p>
         </Reveal>
 
@@ -152,7 +155,7 @@ export default function AgentDemo() {
 
               <div className="agent-suggestions">
                 {suggestions.map((s) => (
-                  <button key={s} type="button" className="agent-suggestion" onClick={() => void ask(s)} disabled={busy}>
+                  <button key={s} type="button" className="agent-suggestion" onClick={() => void ask(s, 'suggestion')} disabled={busy}>
                     {s}
                   </button>
                 ))}
