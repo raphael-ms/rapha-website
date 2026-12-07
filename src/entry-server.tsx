@@ -5,7 +5,7 @@ import App from './App';
 import { knowledge } from './agent/knowledge';
 import { profile, metrics, caseStudies, capabilities, experience, education, recognition, articles, workedWith } from './data/profile';
 
-export const SITE_URL = 'https://raphaelmarques.dev';
+export const SITE_URL = import.meta.env.VITE_SITE_URL;
 
 export function render() {
   return renderToString(<App />);

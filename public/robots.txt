@@ -35,6 +35,6 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://raphaelmarques.dev/sitemap.xml
+Sitemap: __SITE_URL__/sitemap.xml
 
-# LLM-friendly summary: https://raphaelmarques.dev/llms.txt
+# LLM-friendly summary: __SITE_URL__/llms.txt
